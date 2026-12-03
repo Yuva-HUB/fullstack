@@ -1,0 +1,64 @@
+Practical 5 – useRef Autofocus
+
+QUESTION / AIM: Automatically focus the input field when the page loads.
+
+1. Requirements (fresh college PC)
+
+VS Code
+
+Node.js LTS and npm
+
+Internet connection for first-time package installation
+
+Vite React project created using Part B1
+
+2. Installation / setup commands
+
+No additional package is needed beyond the common software setup. Use the existing project/folder described in the common setup section.
+
+3. File name / location
+
+react-practicals/src/App.jsx
+
+4. Solution / code
+
+import { useRef, useEffect } from "react";
+
+ 
+
+export default function App() {
+
+  const inputRef = useRef(null);
+
+ 
+
+  useEffect(() => {
+
+    inputRef.current.focus();
+
+  }, []);
+
+ 
+
+  return (
+
+    <div>
+
+      <h2>Auto Focus Example</h2>
+
+      <input ref={inputRef} placeholder="Type here" />
+
+    </div>
+
+  );
+
+}
+
+5. Execution commands
+
+cd react-practicals
+
+npm run dev
+
+Expected output: When the page loads, the cursor is automatically placed in the input field.
+
