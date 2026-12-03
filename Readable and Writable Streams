@@ -1,0 +1,65 @@
+Practical 11 – Readable and Writable Streams
+
+QUESTION / AIM: Read data from input.txt and write streamed data to output.txt.
+
+1. Requirements (fresh college PC)
+
+Node.js LTS (npm is included)
+
+VS Code
+
+node-practicals folder created in Part B3
+
+No external npm package is required; fs and Buffer are built into Node.js
+
+A text file named input.txt placed beside practical11.cjs
+
+2. Installation / setup commands
+
+No additional package is needed beyond the common software setup. Use the existing project/folder described in the common setup section.
+
+3. File name / location
+
+node-practicals/
+
+  practical11.cjs
+
+  input.txt
+
+4. Solution / code
+
+// Create input.txt manually and add any text, for example:
+
+// This is sample input for Node.js streams.
+
+ 
+
+const fs = require("fs");
+
+ 
+
+const reader = fs.createReadStream("input.txt");
+
+const writer = fs.createWriteStream("output.txt");
+
+ 
+
+reader.pipe(writer);
+
+ 
+
+writer.on("finish", () => console.log("File copied successfully!"));
+
+reader.on("error", err => console.log("Read error:", err.message));
+
+writer.on("error", err => console.log("Write error:", err.message));
+
+5. Execution commands
+
+cd node-practicals
+
+node practical11.cjs
+
+Get-Content output.txt
+
+Expected output: Displays File copied successfully! and output.txt contains the contents of input.txt.
