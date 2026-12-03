@@ -1,0 +1,205 @@
+Practical 15 – RESTful API using MongoDB – Clinic Appointments
+
+QUESTION / AIM: Build a small API to view doctors, book appointments and cancel appointments.
+
+1. Requirements (fresh college PC)
+
+Node.js LTS and npm
+
+MongoDB Community Server installed and running
+
+VS Code
+
+Internet connection for installing Express and Mongoose
+
+Postman or another REST API client (optional but useful)
+
+2. Installation / setup commands
+
+mkdir clinic-api
+
+cd clinic-api
+
+npm init -y
+
+npm install express mongoose
+
+3. File name / location
+
+clinic-api/server.cjs
+
+4. Solution / code
+
+const express = require("express");
+
+const mongoose = require("mongoose");
+
+ 
+
+const app = express();
+
+app.use(express.json());
+
+ 
+
+const Doctor = mongoose.model("Doctor", new mongoose.Schema({
+
+  name: String,
+
+  specialty: String
+
+}));
+
+ 
+
+const Appointment = mongoose.model("Appointment", new mongoose.Schema({
+
+  patient: String,
+
+  doctor: String,
+
+  date: String
+
+}));
+
+ 
+
+// View doctors
+
+app.get("/doctors", async (req, res) => {
+
+  try {
+
+    res.json(await Doctor.find());
+
+  } catch (err) {
+
+    res.status(500).json({ error: err.message });
+
+  }
+
+});
+
+ 
+
+// Add a doctor (sample data)
+
+app.post("/doctors", async (req, res) => {
+
+  try {
+
+    res.status(201).json(await Doctor.create(req.body));
+
+  } catch (err) {
+
+    res.status(400).json({ error: err.message });
+
+  }
+
+});
+
+ 
+
+// Book appointment
+
+app.post("/appointments", async (req, res) => {
+
+  try {
+
+    res.status(201).json(await Appointment.create(req.body));
+
+  } catch (err) {
+
+    res.status(400).json({ error: err.message });
+
+  }
+
+});
+
+ 
+
+// View appointments
+
+app.get("/appointments", async (req, res) => {
+
+  try {
+
+    res.json(await Appointment.find());
+
+  } catch (err) {
+
+    res.status(500).json({ error: err.message });
+
+  }
+
+});
+
+ 
+
+// Cancel appointment
+
+app.delete("/appointments/:id", async (req, res) => {
+
+  try {
+
+    const deleted = await Appointment.findByIdAndDelete(req.params.id);
+
+    if (!deleted) {
+
+      return res.status(404).json({ message: "Appointment not found" });
+
+    }
+
+    res.json({ message: "Appointment cancelled" });
+
+  } catch (err) {
+
+    res.status(400).json({ error: err.message });
+
+  }
+
+});
+
+ 
+
+async function startServer() {
+
+  try {
+
+    await mongoose.connect("mongodb://127.0.0.1:27017/clinic");
+
+    console.log("MongoDB connected");
+
+    app.listen(3000, () => {
+
+      console.log("Clinic API running on port 3000");
+
+    });
+
+  } catch (err) {
+
+    console.error("MongoDB connection error:", err.message);
+
+  }
+
+}
+
+ 
+
+startServer();
+
+5. Execution commands
+
+# In a separate PowerShell terminal, make sure MongoDB Server is running:
+
+Get-Service MongoDB
+
+Start-Service MongoDB
+
+ 
+
+# In the clinic-api terminal:
+
+node server.cjs
+
+Expected output: Terminal displays MongoDB connected and Clinic API running on port 3000. Test the routes below using Postman/Thunder Client.
