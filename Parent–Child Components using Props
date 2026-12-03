@@ -1,0 +1,73 @@
+Practical 8 – Parent–Child Components using Props
+
+QUESTION / AIM: Pass employee information from a parent component to reusable child components.
+
+1. Requirements (fresh college PC)
+
+VS Code
+
+Node.js LTS and npm
+
+Internet connection for first-time package installation
+
+Vite React project created using Part B1
+
+2. Installation / setup commands
+
+No additional package is needed beyond the common software setup. Use the existing project/folder described in the common setup section.
+
+3. File name / location
+
+react-practicals/src/App.jsx
+
+4. Solution / code
+
+function Employee({ name, dept, salary }) {
+
+  return (
+
+    <div>
+
+      <h3>{name}</h3>
+
+      <p>Department: {dept}</p>
+
+      <p>Salary: {salary}</p>
+
+      <hr />
+
+    </div>
+
+  );
+
+}
+
+ 
+
+export default function App() {
+
+  return (
+
+    <div>
+
+      <h2>Employee Details</h2>
+
+      <Employee name="Omkar" dept="IT" salary="30000" />
+
+      <Employee name="Rahul" dept="CS" salary="35000" />
+
+      <Employee name="Amit" dept="EXTC" salary="32000" />
+
+    </div>
+
+  );
+
+}
+
+5. Execution commands
+
+cd react-practicals
+
+npm run dev
+
+Expected output: Three employee details appear using the same Employee child component and props.
