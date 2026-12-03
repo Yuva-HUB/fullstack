@@ -1,0 +1,99 @@
+Practical 3 – Student Records using useState
+
+QUESTION / AIM: Accept student details and display the list.
+
+1. Requirements (fresh college PC)
+
+VS Code
+
+Node.js LTS and npm
+
+Internet connection for first-time package installation
+
+Vite React project created using Part B1
+
+2. Installation / setup commands
+
+No additional package is needed beyond the common software setup. Use the existing project/folder described in the common setup section.
+
+3. File name / location
+
+react-practicals/src/App.jsx
+
+4. Solution / code
+
+import { useState } from "react";
+
+ 
+
+export default function App() {
+
+  const [name, setName] = useState("");
+
+  const [roll, setRoll] = useState("");
+
+  const [dept, setDept] = useState("");
+
+  const [students, setStudents] = useState([]);
+
+ 
+
+  function addStudent(e) {
+
+    e.preventDefault();
+
+    setStudents([...students, { name, roll, dept }]);
+
+    setName("");
+
+    setRoll("");
+
+    setDept("");
+
+  }
+
+ 
+
+  return (
+
+    <div>
+
+      <h2>Student Registration</h2>
+
+      <form onSubmit={addStudent}>
+
+        <input placeholder="Name" value={name}
+
+          onChange={e => setName(e.target.value)} required />
+
+        <input placeholder="Roll No" value={roll}
+
+          onChange={e => setRoll(e.target.value)} required />
+
+        <input placeholder="Department" value={dept}
+
+          onChange={e => setDept(e.target.value)} required />
+
+        <button>Add Student</button>
+
+      </form>
+
+      {students.map((s, i) => (
+
+        <p key={i}>{s.name} - {s.roll} - {s.dept}</p>
+
+      ))}
+
+    </div>
+
+  );
+
+}
+
+5. Execution commands
+
+cd react-practicals
+
+npm run dev
+
+Expected output: Enter Name, Roll No and Department, then click Add Student. The student appears below the form.
