@@ -1,0 +1,95 @@
+Practical 13 – MongoDB CRUD – Inventory Management
+
+QUESTION / AIM: Insert products, search mobile phones and delete products created on or before 2024.
+
+1. Requirements (fresh college PC)
+
+MongoDB Community Server installed and running
+
+MongoDB Shell (mongosh) installed
+
+PowerShell to start/check the MongoDB Windows service
+
+2. Installation / setup commands
+
+Get-Service MongoDB
+
+# If stopped:
+
+Start-Service MongoDB
+
+# Connect:
+
+mongosh
+
+3. File name / location
+
+Type all commands below inside mongosh:
+
+4. Solution / code
+
+use inventory
+
+ 
+
+db.products.insertOne({
+
+  name: "Samsung Galaxy S24",
+
+  category: "Mobile phones",
+
+  price: 75000,
+
+  stock: 10,
+
+  createdAt: ISODate("2025-01-15")
+
+});
+
+ 
+
+db.products.insertMany([
+
+  { name: "iPhone 15", category: "Mobile phones", price: 80000,
+
+    stock: 15, createdAt: ISODate("2025-02-10") },
+
+  { name: "Dell Laptop", category: "Laptop", price: 60000,
+
+    stock: 8, createdAt: ISODate("2023-05-10") },
+
+  { name: "Sony Headphones", category: "Accessories", price: 5000,
+
+    stock: 20, createdAt: ISODate("2024-06-15") }
+
+]);
+
+ 
+
+// Find all products
+
+db.products.find();
+
+ 
+
+// Search mobile phones
+
+db.products.find({ category: "Mobile phones" });
+
+ 
+
+// Delete products created on or before 2024-12-31
+
+db.products.deleteMany({
+
+  createdAt: { $lte: ISODate("2024-12-31T23:59:59Z") }
+
+});
+
+5. Execution commands
+
+PowerShell: mongosh
+
+Then paste the code above into the mongosh prompt.
+
+Expected output: Products are inserted, all products and mobile phones can be displayed, and products dated on or before 31 December 2024 are deleted.
