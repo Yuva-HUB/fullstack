@@ -1,0 +1,69 @@
+Practical 2 – Reusable Functional Components
+
+QUESTION / AIM: Create and use Header, Navbar and Footer components.
+
+1. Requirements (fresh college PC)
+
+VS Code
+
+Node.js LTS and npm
+
+Internet connection for first-time package installation
+
+Vite React project created using Part B1
+
+2. Installation / setup commands
+
+No additional package is needed beyond the common software setup. Use the existing project/folder described in the common setup section.
+
+3. File name / location
+
+react-practicals/src/App.jsx
+
+4. Solution / code
+
+function Header() {
+
+  return <h1>My Website</h1>;
+
+}
+
+function Navbar() {
+
+  return <nav>Home | About | Contact</nav>;
+
+}
+
+function Footer() {
+
+  return <h4>Copyright 2026</h4>;
+
+}
+
+export default function App() {
+
+  return (
+
+    <div>
+
+      <Header />
+
+      <Navbar />
+
+      <h2>Welcome to React</h2>
+
+      <Footer />
+
+    </div>
+
+  );
+
+}
+
+5. Execution commands
+
+cd react-practicals
+
+npm run dev
+
+Expected output: The browser displays My Website, the navigation text, Welcome to React and Copyright 2026.
