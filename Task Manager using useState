@@ -1,0 +1,78 @@
+Practical 4 – Task Manager using useState
+
+QUESTION / AIM: Add tasks and display them in a list.
+
+1. Requirements (fresh college PC)
+
+VS Code
+
+Node.js LTS and npm
+
+Internet connection for first-time package installation
+
+Vite React project created using Part B1
+
+2. Installation / setup commands
+
+No additional package is needed beyond the common software setup. Use the existing project/folder described in the common setup section.
+
+3. File name / location
+
+react-practicals/src/App.jsx
+
+4. Solution / code
+
+import { useState } from "react";
+
+ 
+
+export default function App() {
+
+  const [task, setTask] = useState("");
+
+  const [tasks, setTasks] = useState([]);
+
+ 
+
+  function addTask() {
+
+    if (task.trim() !== "") {
+
+      setTasks([...tasks, task]);
+
+      setTask("");
+
+    }
+
+  }
+
+ 
+
+  return (
+
+    <div>
+
+      <h2>Task Manager</h2>
+
+      <input value={task} onChange={e => setTask(e.target.value)}
+
+        placeholder="Enter task" />
+
+      <button onClick={addTask}>Add</button>
+
+      <ul>{tasks.map((t, i) => <li key={i}>{t}</li>)}</ul>
+
+    </div>
+
+  );
+
+}
+
+5. Execution commands
+
+cd react-practicals
+
+npm run dev
+
+Expected output: Enter a task and click Add. The task appears in the unordered list.
+
