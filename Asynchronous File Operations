@@ -1,0 +1,89 @@
+Practical 10 – Asynchronous File Operations
+
+QUESTION / AIM: Perform file operations asynchronously using callbacks.
+
+1. Requirements (fresh college PC)
+
+Node.js LTS (npm is included)
+
+VS Code
+
+node-practicals folder created in Part B3
+
+No external npm package is required; fs and Buffer are built into Node.js
+
+2. Installation / setup commands
+
+No additional package is needed beyond the common software setup. Use the existing project/folder described in the common setup section.
+
+3. File name / location
+
+node-practicals/practical10.cjs
+
+4. Solution / code
+
+const fs = require("fs");
+
+ 
+
+fs.writeFile("demo.txt", "Hello Node.js", err => {
+
+  if (err) throw err;
+
+  console.log("File Created");
+
+ 
+
+  fs.readFile("demo.txt", "utf8", (err, data) => {
+
+    if (err) throw err;
+
+    console.log("Content:", data);
+
+ 
+
+    fs.appendFile("demo.txt", "\nLearning Async", err => {
+
+      if (err) throw err;
+
+      fs.readFile("demo.txt", "utf8", (err, updated) => {
+
+        if (err) throw err;
+
+        console.log("Updated:", updated);
+
+ 
+
+        fs.rename("demo.txt", "newdemo.txt", err => {
+
+          if (err) throw err;
+
+          console.log("Renamed");
+
+ 
+
+          fs.unlink("newdemo.txt", err => {
+
+            if (err) throw err;
+
+            console.log("Deleted");
+
+          });
+
+        });
+
+      });
+
+    });
+
+  });
+
+});
+
+5. Execution commands
+
+cd node-practicals
+
+node practical10.cjs
+
+Expected output: Displays File Created, original and updated contents, Renamed and Deleted.
