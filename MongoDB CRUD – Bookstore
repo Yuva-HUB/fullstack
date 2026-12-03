@@ -1,0 +1,95 @@
+Practical 14 – MongoDB CRUD – Bookstore
+
+QUESTION / AIM: Insert books, retrieve all or one by ISBN, update and delete using ISBN.
+
+1. Requirements (fresh college PC)
+
+MongoDB Community Server installed and running
+
+MongoDB Shell (mongosh) installed
+
+PowerShell to start/check the MongoDB Windows service
+
+2. Installation / setup commands
+
+Get-Service MongoDB
+
+# If stopped:
+
+Start-Service MongoDB
+
+# Connect:
+
+mongosh
+
+3. File name / location
+
+Type all commands below inside mongosh:
+
+4. Solution / code
+
+use bookstore
+
+ 
+
+// Optional: enforce ISBN uniqueness (run once)
+
+db.books.createIndex({ isbn: 1 }, { unique: true });
+
+ 
+
+// Create
+
+db.books.insertOne({
+
+  title: "The Alchemist",
+
+  author: "Paulo Coelho",
+
+  isbn: "ISBN101",
+
+  publishedYear: 1988,
+
+  genre: "Fiction",
+
+  price: 350
+
+});
+
+ 
+
+// Read all
+
+db.books.find();
+
+ 
+
+// Read one by ISBN
+
+db.books.findOne({ isbn: "ISBN101" });
+
+ 
+
+// Update price and genre
+
+db.books.updateOne(
+
+  { isbn: "ISBN101" },
+
+  { $set: { price: 400, genre: "Adventure" } }
+
+);
+
+ 
+
+// Delete by ISBN
+
+db.books.deleteOne({ isbn: "ISBN101" });
+
+5. Execution commands
+
+PowerShell: mongosh
+
+Then paste the code above into the mongosh prompt.
+
+Expected output: The Alchemist is inserted, retrieved, updated to price 400 and genre Adventure, and deleted by ISBN.
