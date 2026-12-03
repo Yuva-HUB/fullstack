@@ -1,0 +1,55 @@
+Practical 6 – Digital Clock using useEffect
+
+QUESTION / AIM: Display the current time and update it every second.
+
+1. Requirements (fresh college PC)
+
+VS Code
+
+Node.js LTS and npm
+
+Internet connection for first-time package installation
+
+Vite React project created using Part B1
+
+2. Installation / setup commands
+
+No additional package is needed beyond the common software setup. Use the existing project/folder described in the common setup section.
+
+3. File name / location
+
+react-practicals/src/App.jsx
+
+4. Solution / code
+
+import { useState, useEffect } from "react";
+
+ 
+
+export default function App() {
+
+  const [time, setTime] = useState(new Date());
+
+ 
+
+  useEffect(() => {
+
+    const timer = setInterval(() => setTime(new Date()), 1000);
+
+    return () => clearInterval(timer);
+
+  }, []);
+
+ 
+
+  return <h1>{time.toLocaleTimeString()}</h1>;
+
+}
+
+5. Execution commands
+
+cd react-practicals
+
+npm run dev
+
+Expected output: The current time appears and refreshes every second.
