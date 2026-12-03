@@ -1,0 +1,109 @@
+Practical 7 – Fetch JSON and Display using List Component
+
+QUESTION / AIM: Fetch student data from a local JSON file and display it.
+
+1. Requirements (fresh college PC)
+
+VS Code
+
+Node.js LTS and npm
+
+Internet connection for first-time package installation
+
+Vite React project created using Part B1
+
+Create a JSON data file in the Vite public folder; no extra npm package is needed.
+
+2. Installation / setup commands
+
+mkdir public
+
+# If public already exists, do not run mkdir again.
+
+# Create public/students.json in VS Code and paste the JSON shown below.
+
+3. File name / location
+
+react-practicals/
+
+  public/
+
+    students.json
+
+  src/
+
+    App.jsx
+
+4. Solution / code
+
+// File: public/students.json
+
+[
+
+  {"id": 1, "name": "Omkar", "department": "IT"},
+
+  {"id": 2, "name": "Rahul", "department": "CS"},
+
+  {"id": 3, "name": "Amit", "department": "EXTC"}
+
+]
+
+ 
+
+// File: src/App.jsx
+
+import { useState, useEffect } from "react";
+
+ 
+
+function StudentList({ students }) {
+
+  return (
+
+    <ul>
+
+      {students.map(s =>
+
+        <li key={s.id}>{s.name} - {s.department}</li>
+
+      )}
+
+    </ul>
+
+  );
+
+}
+
+ 
+
+export default function App() {
+
+  const [students, setStudents] = useState([]);
+
+ 
+
+  useEffect(() => {
+
+    fetch("/students.json")
+
+      .then(res => res.json())
+
+      .then(data => setStudents(data))
+
+      .catch(err => console.log(err));
+
+  }, []);
+
+ 
+
+  return <><h2>Student List</h2><StudentList students={students} /></>;
+
+}
+
+5. Execution commands
+
+cd react-practicals
+
+npm run dev
+
+Expected output: Student List displays Omkar – IT, Rahul – CS and Amit – EXTC. The JSON file can be checked at http://localhost:5173/students.json.
