@@ -1,0 +1,109 @@
+Practical 16 – MongoDB CRUD – University Student Records
+
+QUESTION / AIM: Create, read, update and delete student records by studentId; filter enrolled students by course or year.
+
+1. Requirements (fresh college PC)
+
+MongoDB Community Server installed and running
+
+MongoDB Shell (mongosh) installed
+
+PowerShell to start/check the MongoDB Windows service
+
+2. Installation / setup commands
+
+Get-Service MongoDB
+
+# If stopped:
+
+Start-Service MongoDB
+
+# Connect:
+
+mongosh
+
+3. File name / location
+
+Type all commands below inside mongosh:
+
+4. Solution / code
+
+use university
+
+ 
+
+// Optional: enforce unique studentId and email
+
+db.students.createIndex({ studentId: 1 }, { unique: true });
+
+db.students.createIndex({ email: 1 }, { unique: true });
+
+ 
+
+// Create
+
+db.students.insertOne({
+
+  studentId: "STU101",
+
+  name: "Omkar",
+
+  email: "omkar@example.com",
+
+  course: "IT",
+
+  year: 3,
+
+  isEnrolled: true
+
+});
+
+ 
+
+// Read all
+
+db.students.find();
+
+ 
+
+// Read one by studentId
+
+db.students.findOne({ studentId: "STU101" });
+
+ 
+
+// Find enrolled students in a course
+
+db.students.find({ course: "IT", isEnrolled: true });
+
+ 
+
+// Find students in a particular year
+
+db.students.find({ year: 3 });
+
+ 
+
+// Update by studentId
+
+db.students.updateOne(
+
+  { studentId: "STU101" },
+
+  { $set: { email: "omkar.new@example.com", course: "AI", isEnrolled: true } }
+
+);
+
+ 
+
+// Delete by studentId
+
+db.students.deleteOne({ studentId: "STU101" });
+
+5. Execution commands
+
+PowerShell: mongosh
+
+Then paste the code above into the mongosh prompt.
+
+Expected output: Student record is inserted, displayed, searched by studentId/course/year, updated and deleted.
